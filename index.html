@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehdi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo', sans-serif;
+}
+
+body{
+height:100vh;
+background:#0a0a0a;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+/* شاشة التحميل */
+.loader{
+position:fixed;
+inset:0;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999;
+font-size:28px;
+letter-spacing:3px;
+animation:fadeOut 1.5s ease forwards;
+animation-delay:2s;
+}
+
+@keyframes fadeOut{
+to{opacity:0; visibility:hidden;}
+}
+
+/* خلفية متحركة */
+.bg{
+position:absolute;
+width:200%;
+height:200%;
+background:radial-gradient(circle, rgba(255,80,0,0.2), transparent 60%);
+transition:0.1s;
+z-index:0;
+}
+
+.container{
+width:420px;
+text-align:center;
+position:relative;
+z-index:2;
+opacity:0;
+animation:show 1.5s ease forwards;
+animation-delay:2s;
+}
+
+@keyframes show{
+to{opacity:1;}
+}
+
+.profile-card{
+background:rgba(20,20,20,0.85);
+padding:40px 30px;
+border-radius:20px;
+backdrop-filter:blur(15px);
+box-shadow:0 0 50px rgba(0,0,0,0.8);
+}
+
+/* صورة */
+.profile-img{
+width:160px;
+height:160px;
+margin:auto;
+margin-bottom:20px;
+background:url('profile.png') center/cover;
+border-radius:15px;
+position:relative;
+}
+
+/* نار حول الصورة */
+.profile-img::before{
+content:"";
+position:absolute;
+inset:-8px;
+border-radius:20px;
+background:conic-gradient(#ff0000,#ff7300,#ff0000);
+filter:blur(20px);
+animation:spin 4s linear infinite;
+z-index:-1;
+}
+
+@keyframes spin{
+100%{transform:rotate(360deg);}
+}
+
+/* اسم بتأثير نار */
+h1{
+font-size:30px;
+margin-bottom:15px;
+background:linear-gradient(90deg,#ff0000,#ff7300,#ff0000);
+background-size:200%;
+-webkit-background-clip:text;
+color:transparent;
+animation:fireText 3s linear infinite;
+}
+
+@keyframes fireText{
+0%{background-position:0%;}
+100%{background-position:200%;}
+}
+
+.links{
+display:flex;
+flex-direction:column;
+gap:15px;
+margin-top:20px;
+}
+
+.instagram{
+padding:15px;
+border-radius:12px;
+text-decoration:none;
+color:white;
+font-weight:600;
+background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);
+transition:0.3s;
+}
+
+.instagram:hover{
+transform:translateY(-5px);
+box-shadow:0 0 25px rgba(255,0,150,0.7);
+}
+
+.discord{
+padding:15px;
+border-radius:12px;
+text-decoration:none;
+color:white;
+font-weight:600;
+background:#5865F2;
+transition:0.3s;
+}
+
+.discord:hover{
+transform:translateY(-5px);
+box-shadow:0 0 25px rgba(88,101,242,0.7);
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader">LOADING...</div>
+<div class="bg" id="bg"></div>
+
+<div class="container">
+<div class="profile-card">
+<div class="profile-img"></div>
+<h1>Mehdi</h1>
+
+<div class="links">
+<a class="instagram" href="https://www.instagram.com/v.tgo/" target="_blank">
+Instagram
+</a>
+
+<a class="discord" href="https://discord.gg/vy5v" target="_blank">
+Discord
+</a>
+</div>
+
+</div>
+</div>
+
+<script>
+/* حركة الخلفية مع الماوس */
+document.addEventListener("mousemove", function(e){
+const bg=document.getElementById("bg");
+let x=(e.clientX/window.innerWidth-0.5)*50;
+let y=(e.clientY/window.innerHeight-0.5)*50;
+bg.style.transform=`translate(${x}px,${y}px)`;
+});
+</script>
+
+</body>
+</html>
